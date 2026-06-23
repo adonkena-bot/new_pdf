@@ -96,3 +96,4 @@ This Electron build is rock-solid and dependency-free, but the installer is
 ~80 MB because it bundles its own browser engine. If you'd rather have a ~5 MB
 installer, the app can be rebuilt with [Tauri](https://tauri.app) instead — just
 ask and I'll set that version up.
+# pdf
