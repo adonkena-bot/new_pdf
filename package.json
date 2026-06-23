@@ -1,0 +1,50 @@
+{
+  "name": "collate-pdf",
+  "productName": "Collate",
+  "version": "1.0.0",
+  "description": "Merge, reorder, and delete PDF pages — a small desktop app.",
+  "author": "Akshit",
+  "license": "MIT",
+  "main": "electron-main.js",
+  "scripts": {
+    "build:html": "node scripts/build-html.js",
+    "start": "npm run build:html && electron .",
+    "dist": "npm run build:html && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.7.6",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.collate.pdf",
+    "productName": "Collate",
+    "files": [
+      "electron-main.js",
+      "build/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Collate"
+    }
+  }
+}

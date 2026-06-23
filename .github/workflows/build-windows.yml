@@ -1,0 +1,34 @@
+name: Build Windows installer
+
+# Builds Collate Setup.exe on a Windows machine in the cloud.
+# Trigger it from the repo's Actions tab ("Run workflow"), or it runs on push to main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build the Windows installer
+        run: npm run dist
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: collate-windows-installer
+          path: dist/*.exe
+          if-no-files-found: error
