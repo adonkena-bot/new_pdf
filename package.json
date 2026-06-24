@@ -9,7 +9,7 @@
   "scripts": {
     "build:html": "node scripts/build-html.js",
     "start": "npm run build:html && electron .",
-    "dist": "npm run build:html && electron-builder --win --x64"
+    "dist": "npm run build:html && electron-builder --win --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^31.7.6",
